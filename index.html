@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Little Sunshine Playroom</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky-decor" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="sun"></div>
+  </div>
+
+  <header class="top-bar">
+    <button id="home-btn" class="icon-btn home-btn hidden" aria-label="Go Home" title="Home">
+      <svg viewBox="0 0 64 64" class="btn-svg">
+        <path d="M10 30 L32 10 L54 30 V54 H38 V38 H26 V54 H10 Z" fill="#FF7B54" stroke="#5A3E2B" stroke-width="4" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <div class="title-pill" id="header-title">
+      <span class="star-icon">🌟</span>
+      <span id="header-text">Playroom</span>
+    </div>
+
+    <div class="right-controls">
+      <div class="star-jar" id="star-jar" aria-label="Stars earned">
+        <span class="jar-star">⭐</span>
+        <span id="star-count">0</span>
+      </div>
+      <button id="sound-btn" class="icon-btn sound-btn" aria-label="Toggle Sound" title="Sound On">
+        <span id="sound-icon">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app-stage" class="app-stage">
+    <!-- Home Screen -->
+    <section id="screen-home" class="screen active" aria-label="Game Menu">
+      <div class="welcome-banner">
+        <div class="mascot-wave" aria-hidden="true">🐥</div>
+        <h1>Tap a Game!</h1>
+      </div>
+
+      <div class="menu-grid">
+        <button class="game-card card-bubbles" data-game="bubbles">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="42" cy="52" r="28" fill="#6EC6FF" stroke="#FFFFFF" stroke-width="4" opacity="0.9"/>
+              <circle cx="33" cy="42" r="7" fill="#FFFFFF" opacity="0.7"/>
+              <circle cx="82" cy="42" r="20" fill="#FF85A1" stroke="#FFFFFF" stroke-width="4" opacity="0.9"/>
+              <circle cx="76" cy="35" r="5" fill="#FFFFFF" opacity="0.7"/>
+              <circle cx="70" cy="82" r="24" fill="#FFD166" stroke="#FFFFFF" stroke-width="4" opacity="0.9"/>
+              <circle cx="62" cy="74" r="6" fill="#FFFFFF" opacity="0.7"/>
+            </svg>
+          </div>
+          <span class="card-label">Pop Bubbles</span>
+        </button>
+
+        <button class="game-card card-shapes" data-game="shapes">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="38" cy="44" r="22" fill="#FF6B6B" stroke="#5A3E2B" stroke-width="4"/>
+              <rect x="64" y="24" width="38" height="38" rx="8" fill="#4ECDC4" stroke="#5A3E2B" stroke-width="4"/>
+              <polygon points="60,64 84,104 36,104" fill="#FFE66D" stroke="#5A3E2B" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="card-label">Shapes &amp; Colors</span>
+        </button>
+
+        <button class="game-card card-animals" data-game="animals">
+          <div class="card-art" aria-hidden="true">
+            <span class="big-emoji">🐶</span>
+          </div>
+          <span class="card-label">Animal Friends</span>
+        </button>
+
+        <button class="game-card card-music" data-game="xylophone">
+          <div class="card-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <rect x="14" y="30" width="16" height="66" rx="8" fill="#FF6B6B" stroke="#5A3E2B" stroke-width="3"/>
+              <rect x="34" y="35" width="16" height="58" rx="8" fill="#FFA94D" stroke="#5A3E2B" stroke-width="3"/>
+              <rect x="54" y="40" width="16" height="50" rx="8" fill="#FFE066" stroke="#5A3E2B" stroke-width="3"/>
+              <rect x="74" y="45" width="16" height="42" rx="8" fill="#69DB7C" stroke="#5A3E2B" stroke-width="3"/>
+              <rect x="94" y="50" width="16" height="34" rx="8" fill="#4DABF7" stroke="#5A3E2B" stroke-width="3"/>
+            </svg>
+          </div>
+          <span class="card-label">Music Keys</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Game 1: Pop Bubbles -->
+    <section id="screen-bubbles" class="screen" aria-label="Pop Bubbles Game">
+      <div class="game-hint">Tap the bubbles to pop!</div>
+      <div id="bubble-arena" class="bubble-arena"></div>
+    </section>
+
+    <!-- Game 2: Shapes & Colors -->
+    <section id="screen-shapes" class="screen" aria-label="Shapes and Colors Game">
+      <div class="prompt-box" id="shape-prompt-box">
+        <span class="prompt-text">Find the</span>
+        <div id="shape-target-preview" class="target-preview"></div>
+        <button id="shape-speak-btn" class="speak-pill" aria-label="Hear prompt">🔊</button>
+      </div>
+      <div id="shape-choices" class="choices-grid"></div>
+    </section>
+
+    <!-- Game 3: Animal Friends -->
+    <section id="screen-animals" class="screen" aria-label="Animal Friends Game">
+      <div class="mode-switch">
+        <button id="animal-mode-play" class="mode-pill active">🎵 Tap &amp; Hear</button>
+        <button id="animal-mode-find" class="mode-pill">🔍 Find Friend</button>
+      </div>
+      <div id="animal-prompt-box" class="prompt-box hidden">
+        <span class="prompt-text" id="animal-prompt-text">Find the Cat!</span>
+        <button id="animal-speak-btn" class="speak-pill" aria-label="Hear animal">🔊</button>
+      </div>
+      <div id="animal-grid" class="animal-grid"></div>
+    </section>
+
+    <!-- Game 4: Music Xylophone -->
+    <section id="screen-xylophone" class="screen" aria-label="Music Keys Game">
+      <div class="game-hint">Tap the rainbow keys to play music!</div>
+      <div id="xylophone-board" class="xylophone-board"></div>
+    </section>
+  </main>
+
+  <div id="celebration-layer" class="celebration-layer" aria-hidden="true"></div>
+
+  <script src="audio.js"></script>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
